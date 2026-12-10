@@ -7,6 +7,7 @@ namespace QuietMetrics\Laravel\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use QuietMetrics\Client;
+use QuietMetrics\Laravel\Proof;
 use QuietMetrics\Tracker;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\Response;
@@ -71,7 +72,9 @@ final class TrackPageview
             'visit' => self::hasVisit($request),
         ];
 
-        $this->tracker->pageview($context);
+        // Le jeton écrit par `@quietMetricsProof` dans cette page, s'il y en a un.
+        $proof = $request->attributes->get(Proof::REQUEST_ATTRIBUTE);
+        $this->tracker->pageview(is_string($proof) ? $context + ['proof' => $proof] : $context);
 
         if ($response->getStatusCode() === 404 && config('quiet-metrics.track_404', false)) {
             // Même état de visite que la page : les deux hits peuvent être traités dans le désordre.

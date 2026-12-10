@@ -49,6 +49,12 @@ final class QuietMetricsServiceProvider extends ServiceProvider
         $this->loadViewsFrom(__DIR__ . '/../resources/views', 'quiet-metrics');
         $this->loadTranslationsFrom(__DIR__ . '/../lang', 'quiet-metrics');
 
+        // Preuve de rendu : `@quietMetricsProof` dans le gabarit. Déclarée à
+        // la résolution du compilateur : un hôte sans Blade n'y passe jamais.
+        $this->callAfterResolving('blade.compiler', static function (object $blade): void {
+            $blade->directive('quietMetricsProof', static fn (): string => '<?php echo app(\\' . Proof::class . '::class)->tag(request()); ?>');
+        });
+
         // Route::middleware('quiet-metrics') → pageviews serveur automatiques.
         $this->app['router']->aliasMiddleware('quiet-metrics', TrackPageview::class);
         $this->app['router']->aliasMiddleware('quiet-metrics-optout', HandleOptOut::class);

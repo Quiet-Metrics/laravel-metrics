@@ -24,7 +24,7 @@
     ],
     "require": {
         "php": ">=8.3",
-        "quiet-metrics/php-metrics": "^0.7",
+        "quiet-metrics/php-metrics": "^0.8",
         "illuminate/support": "^12.0 || ^13.0"
     },
     "suggest": {
@@ -56,7 +56,7 @@
             "options": {
                 "symlink": true,
                 "versions": {
-                    "quiet-metrics/php-metrics": "0.7.x-dev"
+                    "quiet-metrics/php-metrics": "0.8.x-dev"
                 }
             }
         }

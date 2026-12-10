@@ -3,6 +3,15 @@
 All notable changes to `quiet-metrics/laravel-metrics` are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [SemVer](https://semver.org).
 
+## [0.8.0] - 2026-12-10
+
+### Added
+- **Render proof (optional).** Put `@quietMetricsProof` in the `<head>` of your layout: the page carries a one-time token, the server page view sent by the `quiet-metrics` middleware carries the same token, and the visitor's browser sends it back when it loads the page. Your dashboard then shows how many page views were confirmed by a browser, next to the usual figures, which do not change.
+- Needs the secret key (`QUIET_METRICS_SECRET_KEY`); without it, or for a visitor who opted out, the directive writes nothing. One token per request, even if the directive appears twice. No cookie, nothing stored in the browser.
+
+### Changed
+- Requires `quiet-metrics/php-metrics` `^0.8`.
+
 ## [0.7.0] - 2026-10-26
 
 ### Changed

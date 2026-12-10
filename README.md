@@ -21,7 +21,7 @@ The service provider and the facade alias are registered automatically (package 
 Each 0.x minor version of the bridge requires the matching minor version of the core SDK `quiet-metrics/php-metrics`: upgrade both together, and only those two.
 
 ```bash
-composer require quiet-metrics/laravel-metrics:^0.7 --no-update
+composer require quiet-metrics/laravel-metrics:^0.8 --no-update
 composer update quiet-metrics/laravel-metrics quiet-metrics/php-metrics
 ```
 
@@ -123,6 +123,18 @@ https://mysite.com/?qm_ignore=0     be counted again
 The marker is a **first-party cookie of your own site**, named `qm_ignore` with the value `1` (`path=/`, `samesite=lax`, `secure` over https, five years). A dedicated `HandleOptOut` middleware takes care of it, registered globally by the service provider: the marker can therefore be set from **any URL**, not only from the routes you track. Nothing to wire. To handle it yourself, set `quiet-metrics.register_opt_out_middleware` to `false`; the `quiet-metrics-optout` alias stays available.
 
 It holds no identifier (its value is the same for everyone), it is never transmitted to Quiet Metrics, and it exists only to stop measurement: it is an opt-out marker, not a tracker. The JS tracker additionally writes the same value to `localStorage`, but a server-side SDK only ever reads the cookie: one visit therefore covers both tracking modes.
+
+## Render proof (optional)
+
+Server-side measurement counts every page the server sends, robots included. To see how many of those pages a real browser loaded, put the directive in the `<head>` of your layout, on pages served through the `quiet-metrics` middleware:
+
+```blade
+@quietMetricsProof
+```
+
+It writes a `<script>` tag with a one-time token; the server page view carries the same token, and the browser sends it back when it loads the page. The dashboard then shows the page views **confirmed by the browser**. Needs the secret key; without it, or for a visitor who opted out, it writes nothing. No cookie, nothing stored in the browser.
+
+It is a floor, not a count of people: a visitor whose browser blocks the message (ad blocker, JavaScript off) is not confirmed, and a robot that runs JavaScript is. The usual figures do not change. If the site sets a Content-Security-Policy, allow the service in `script-src` and `connect-src`.
 
 ## Visit continuity
 
