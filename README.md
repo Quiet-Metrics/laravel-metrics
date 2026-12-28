@@ -194,6 +194,10 @@ composer update && composer test
 
 Orchestra Testbench suite against the core package's HTTP capture server: signed middleware pageview (HMAC verified), exclusions (JSON, PDF, POST, redirects), `event` facade, configured singleton.
 
+## Security
+
+Found a flaw? Report it privately: see [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT. A [QuietSystems](https://quietsystems.dev) product for [Quiet Metrics](https://quietmetrics.dev).
